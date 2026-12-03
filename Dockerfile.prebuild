@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
 
 RUN groupadd --gid 1000 runner && \
@@ -10,5 +10,5 @@ VOLUME /data
 WORKDIR /data
 
 EXPOSE 8080/tcp
-COPY lowestbins ./
-CMD ["./lowestbins"]
+COPY lowestbins /usr/local/bin/
+CMD ["lowestbins"]
